@@ -2,6 +2,12 @@
   publish = "public"
   functions = "netlify/functions"
 
+[build.environment]
+  # These variables hold non-sensitive settings (provider name, model IDs, search depth,
+  # app URL/env) whose values legitimately appear in source code and docs as defaults.
+  # Real credentials (GEMINI_API_KEY, OPENROUTER_API_KEY, TAVILY_API_KEY, FIREBASE_*) stay scanned.
+  SECRETS_SCAN_OMIT_KEYS = "DEFAULT_AI_PROVIDER,GEMINI_MODEL,OPENROUTER_MODEL,TAVILY_SEARCH_DEPTH,APP_URL,APP_ENV"
+
 [functions]
   node_bundler = "esbuild"
   external_node_modules = []
